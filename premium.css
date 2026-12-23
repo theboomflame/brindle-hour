@@ -196,3 +196,100 @@ main>section:first-child .intro h1,main>section.intro:first-child h1,
   .bake-opening figure img{object-position:60% 48%}
 }
 
+
+
+/* The photography stands on its own; video is an enhancement, never the only hero. */
+.bake-opening {
+  --bake-stage: #231a1a;
+  background: var(--bake-stage);
+  min-height: clamp(35rem, 50vw, 48.5rem);
+}
+.bake-opening .project-copy {
+  width: min(53%, 60rem);
+  padding-left: max(clamp(1.05rem, 6.2vw, 6.8rem), calc((100vw - 78rem) / 2));
+}
+.bake-opening .project-copy h1 {
+  max-width: 11ch;
+  font-size: clamp(3.5rem, 7.8vw, 8.1rem);
+  letter-spacing: -.075em;
+  color: #fff4e2;
+}
+.bake-opening .project-copy h1 em { color: #f3b676; }
+.bake-opening .project-copy .project-button {
+  background: #fff0d7;
+  color: #261b1a;
+  border-color: #fff0d7;
+}
+.bake-opening .bake-film-stage {
+  inset-inline-start: 21%;
+  background: #2d2422;
+}
+.bake-opening .bake-film-stage::after {
+  background:
+    linear-gradient(to right, var(--bake-stage) 0%, #231a1ae0 14%, #231a1a6e 33%, transparent 67%),
+    linear-gradient(to top, #20171162, transparent 19%);
+}
+.bake-opening .bake-film-poster,.bake-opening .bake-film {
+  position: absolute; inset: 0;
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: 59% 49%;
+  animation: none;
+}
+.bake-opening .bake-film { opacity:0; transition: opacity .45s ease; pointer-events: none; }
+.bake-opening[data-film-ready] .bake-film { opacity:1; }
+.bake-film-control {
+  position: absolute;right: clamp(1rem, 4.2vw, 4.5rem);bottom: clamp(.9rem, 3.4vw, 2.7rem);
+  z-index: 4;
+  display: inline-flex;align-items: center;gap: .43rem;
+  min-height: 44px;
+  background: #231a1a; color:#fff4e1;
+  border:1px solid #fff4e185;border-radius: 2rem;
+  padding:.43rem .79rem .43rem .52rem;
+  font:700 .81rem/1.2 'DM Sans',sans-serif;
+  cursor:pointer;
+}
+.bake-film-control[hidden] { display:none; }
+.bake-film-control:hover,.bake-film-control:focus-visible { border-color:#fff1d9;outline-color:#ffdfa8; }
+.bake-film-control .film-pause-icon,.bake-opening[data-film-playing] .film-play-icon { display:none; }
+.bake-opening[data-film-playing] .film-pause-icon { display:block; }
+@media(max-width: 780px) {
+  .bake-opening { min-height: 0; }
+  .bake-opening .project-copy { width:100%;padding:2.9rem max(1rem,5vw) 1.4rem; }
+  .bake-opening .project-copy h1 { font-size:clamp(3rem, 13vw, 5.7rem); }
+  .bake-opening .bake-film-stage { inset: auto;aspect-ratio: 1.39; }
+  .bake-opening .bake-film-stage::after {
+    background:linear-gradient(to bottom,var(--bake-stage),#231a1a15 22%,transparent 64%,#231a1a73);
+  }
+  .bake-opening .bake-film-poster,.bake-opening .bake-film { object-position:center 48%; }
+  .bake-film-control { right: .85rem; bottom: .85rem; }
+}
+
+
+
+/* Override the inherited cream catalogue treatment on this one full-bleed hero. */
+.brindle-hour.project-home .bake-opening {
+  grid-template-columns:minmax(0,1fr);
+  background:#231a1a;
+  color:#fff4e2;
+}
+.brindle-hour.project-home .bake-opening .project-copy {
+  background:transparent;
+  color:#fff4e2;
+}
+.brindle-hour.project-home .bake-opening .bake-film-stage { inset:0; }
+.brindle-hour.project-home .bake-opening .bake-film-stage::after {
+  background:
+    linear-gradient(90deg, #201717f2 0%, #201717ed 27%, #201717db 45%, #201717bb 53%, #20171742 72%, #20171705 93%),
+    linear-gradient(0deg,#20171158,transparent 18%);
+}
+.brindle-hour.project-home .bake-opening .bake-film-poster,
+.brindle-hour.project-home .bake-opening .bake-film { object-position:61% 49%; }
+@media(max-width:780px){
+  .brindle-hour.project-home .bake-opening .bake-film-stage { inset:auto; }
+  .brindle-hour.project-home .bake-opening .bake-film-stage::after {
+    background:linear-gradient(180deg,#231a1a,#231a1a1a 21%,transparent 65%,#231a1a73);
+  }
+  .brindle-hour.project-home .bake-opening .bake-film-poster,
+  .brindle-hour.project-home .bake-opening .bake-film { object-position:60% 48%; }
+}
+

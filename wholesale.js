@@ -58,3 +58,79 @@ if (typeof IntersectionObserver === "function" && typeof matchMedia === "functio
   }
 }
 
+
+
+const filmScene = document.querySelector("[data-bakery-film]");
+if (filmScene) {
+  const film = filmScene.querySelector("video");
+  const filmButton = filmScene.querySelector("[data-film-toggle]");
+  const filmLabel = filmScene.querySelector("[data-film-label]");
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const conserveData = Boolean(navigator.connection && navigator.connection.saveData);
+  let inView = typeof IntersectionObserver !== "function";
+  let chosenPlayback = null;
+  let unavailable = false;
+
+  function renderFilmState(playing) {
+    filmScene.toggleAttribute("data-film-playing", playing);
+    filmLabel.textContent = playing ? "Pause bakery film" : "Play bakery film";
+  }
+
+  function syncFilm() {
+    if (unavailable) return;
+    const wantsMotion = chosenPlayback === true ||
+      (chosenPlayback === null && !motionPreference.matches && !conserveData);
+    if (document.hidden || !inView || !wantsMotion) {
+      film.pause();
+      renderFilmState(false);
+      return;
+    }
+    if (!film.paused) return;
+    const attempt = film.play();
+    if (attempt && typeof attempt.catch === "function") {
+      attempt.catch(() => {
+        // Some browsers wait for an explicit tap. Keep the poster and Play button.
+        if (film.paused) renderFilmState(false);
+      });
+    }
+  }
+
+  film.muted = true;
+  filmButton.hidden = false;
+  film.addEventListener("playing", () => {
+    filmScene.setAttribute("data-film-ready", "");
+    renderFilmState(true);
+  });
+  film.addEventListener("pause", () => renderFilmState(false));
+  film.addEventListener("error", () => {
+    unavailable = true;
+    filmScene.removeAttribute("data-film-ready");
+    renderFilmState(false);
+    filmButton.hidden = true;
+  });
+  filmButton.addEventListener("click", () => {
+    chosenPlayback = film.paused;
+    if (chosenPlayback) inView = true;
+    syncFilm();
+  });
+  document.addEventListener("visibilitychange", syncFilm);
+  if (typeof motionPreference.addEventListener === "function") {
+    motionPreference.addEventListener("change", (event) => {
+      if (event.matches) {
+        chosenPlayback = null;
+        filmScene.removeAttribute("data-film-ready");
+      }
+      syncFilm();
+    });
+  }
+  if (typeof IntersectionObserver === "function") {
+    const movieObserver = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= .18;
+      syncFilm();
+    }, { threshold: .18 });
+    movieObserver.observe(filmScene);
+  } else {
+    syncFilm();
+  }
+}
+
