@@ -106,3 +106,93 @@ html{scroll-padding-top:7.25rem}
 .brindle-hour>header{position:sticky;top:0;z-index:30;background:var(--light)}
 .brindle-hour>.skip{position:fixed;z-index:40}
 @media(max-width:690px){html{scroll-padding-top:7.9rem}}
+
+/* Brindle Hour: tall headlines and the feeling of afternoon light on a table. */
+.bake-opening .project-copy h1 em{color:#7a3e3a;font-weight:700}
+.bake-opening{border-bottom:1px solid #ad86604f}
+.bake-opening figure{position:relative}
+.bake-opening figure::after{content:'';position:absolute;pointer-events:none;inset:0;box-shadow:inset 0 0 120px #32161629}
+.table-notes{background:#472933;color:#fbefd8}
+.table-notes .project-heading{align-items:end}
+.table-notes .project-heading p{color:#f0e0cc}
+.pairings{border-top:1px solid #ce9f8e80}
+.pairings details{border-bottom:1px solid #ce9f8e80}
+.pairings summary{list-style:none;cursor:pointer;min-height:4.9rem;display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.55rem 1rem .75rem 0;font:700 clamp(1.68rem,4.4vw,3.1rem)/1.1 'Playfair Display',Georgia,serif}
+.pairings summary::-webkit-details-marker{display:none}
+.pair-index{display:inline-block;margin-right:clamp(.55rem,1.5vw,1.5rem);font:700 .9rem 'DM Sans',sans-serif;color:#f8c28b;vertical-align:middle}
+.pair-arrow{width:1.15rem;height:1.15rem;position:relative;flex:none}
+.pair-arrow::before,.pair-arrow::after{content:'';position:absolute;left:0;top:50%;width:100%;height:1px;background:currentColor}
+.pair-arrow::after{transform:rotate(90deg);transition:transform .26s ease}
+.pairings [open] .pair-arrow::after{transform:rotate(0deg)}
+.pair-body{display:grid;grid-template-columns:minmax(0,1fr) 6.6rem;align-items:center;gap:1rem 3rem;padding:1rem clamp(.3rem,3vw,2rem) 1.6rem clamp(0rem,3.25vw,2.8rem)}
+.pairings h3{margin:0 0 .5rem;font-size:clamp(1.45rem,3.4vw,2.6rem)}
+.pairings p{max-width:30rem;margin:0 0 .7rem}
+.pairings a{color:#ffdbad;text-underline-offset:.24rem}
+.pair-body img{width:100%;height:auto;filter:drop-shadow(10px 12px 7px #29131a6e)}
+.pairings [open] .pair-body{animation:bake-pairing .52s cubic-bezier(.15,.6,.2,1) both}
+@keyframes bake-pairing{from{opacity:.55;transform:translateY(-.52rem)}to{opacity:1;transform:none}}
+.bake-photo{background:#e7cfa6}
+.bake-photo figure img{aspect-ratio:3/2;object-fit:cover}
+.brindle-hour.project-page .project-detail h1,.brindle-hour.project-existing .intro h1{max-width:15ch}
+.brindle-hour .quote-grid .quote{border-top:3px solid #9d6259}
+.brindle-hour .project-card figure img{transition:transform .55s cubic-bezier(.18,.68,.21,1)}
+.brindle-hour .project-card>a:hover figure img{transform:translateY(-7px) rotate(-1.7deg)}
+.brindle-hour .project-hero .project-copy h1{animation:bake-title .85s cubic-bezier(.16,.63,.2,1) both}
+.brindle-hour .project-hero figure>img{animation:bake-photo .98s cubic-bezier(.13,.67,.17,1) both}
+@keyframes bake-title{from{transform:translateY(.75rem);opacity:.62}to{transform:none;opacity:1}}
+@keyframes bake-photo{from{clip-path:inset(2.4% 3.7% 2.4% 3.7%);transform:scale(1.065);filter:brightness(.88)}to{clip-path:inset(0);transform:none;filter:none}}
+.brindle-hour [data-shot="verge"] figure img{clip-path:inset(0 5%);filter:brightness(.82)}
+.brindle-hour [data-shot] figure img{transition:clip-path .92s cubic-bezier(.18,.62,.21,1),filter .95s ease}
+@media(max-width: 550px){.pair-body{grid-template-columns:minmax(0,1fr) 4.5rem}.pairings summary{min-height:4.1rem}}
+
+
+
+/* Content stays readable if animation, or the enhancement script, isn't available. */
+main>section:first-child .intro h1,main>section.intro:first-child h1,
+.project-detail .project-return,.project-guide h1{animation:scene-heading .68s cubic-bezier(.2,.67,.18,1) both}
+@keyframes scene-heading{from{opacity:.65;transform:translateY(.72rem)}to{opacity:1;transform:none}}
+
+[data-shot] .project-heading h2,[data-shot] .split h2,[data-shot] .twin h2,[data-shot] .feature-grid h2,
+[data-shot] .project-split h2,[data-shot] .project-card h3,[data-shot] .project-guide-body h2{
+  transition:transform .65s cubic-bezier(.18,.65,.22,1),opacity .55s ease;
+}
+[data-shot="verge"] .project-heading h2,[data-shot="verge"] .split h2,[data-shot="verge"] .twin h2,
+[data-shot="verge"] .feature-grid h2,[data-shot="verge"] .project-split h2,[data-shot="verge"] .project-card h3,
+[data-shot="verge"] .project-guide-body h2{transform:translateY(.48rem);opacity:.77}
+
+@media(prefers-reduced-motion:reduce){
+  [data-shot="verge"] :is(h2,h3,img){transform:none!important;opacity:1!important;filter:none!important;clip-path:none!important}
+}
+
+.bake-opening{padding-block:0}
+
+/* The warm foreground copy and the still life share one full-width scene. */
+.bake-opening {
+  position:relative;isolation:isolate;
+  background:#392329;color:#fff2df;
+  min-height:clamp(34rem,57vw,52rem);
+  grid-template-columns:1fr;
+}
+.bake-opening .project-copy {
+  width:min(50%,58rem);
+  height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding-right:clamp(1rem,3vw,3rem);
+}
+.bake-opening .project-copy h1{max-width:12ch;color:#fff2df}
+.bake-opening .project-copy h1 em{color:#facc95}
+.bake-opening .project-copy p{max-width:30ch;color:#fff2df}
+.bake-opening .project-copy .project-button{background:#f7dfb9;color:#382327;border-color:#f7dfb9}
+.bake-opening figure {
+  position:absolute;inset:0 0 0 29%;min-width:0;height:100%;
+  z-index:-1;
+}
+.bake-opening figure::after{background:linear-gradient(90deg,#392329 0%,#392329cc 13%,#3923292f 38%,transparent 63%);box-shadow:none}
+.bake-opening figure img{object-position:60% 52%}
+@media(max-width:780px){
+  .bake-opening{display:block;min-height:0}
+  .bake-opening .project-copy{width:100%;height:auto;padding-bottom:1.15rem}
+  .bake-opening figure{position:relative;inset:auto;z-index:0;height:auto;aspect-ratio:3/2}
+  .bake-opening figure::after{background:linear-gradient(180deg,#392329 0%,#3923290d 30%,transparent 84%)}
+  .bake-opening figure img{object-position:60% 48%}
+}
+
